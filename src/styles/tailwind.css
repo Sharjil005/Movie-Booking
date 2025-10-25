@@ -1,0 +1,350 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core Colors */
+    --color-background: #FAFAFA; /* gray-50 */
+    --color-foreground: #1A1A1A; /* gray-900 */
+    --color-border: #E5E5E5; /* gray-200 */
+    --color-input: #F5F5F5; /* gray-100 */
+    --color-ring: #D4AF37; /* gold */
+    
+    /* Card Colors */
+    --color-card: #F5F5F5; /* gray-100 */
+    --color-card-foreground: #1A1A1A; /* gray-900 */
+    --color-popover: #FFFFFF; /* white */
+    --color-popover-foreground: #1A1A1A; /* gray-900 */
+    
+    /* Muted Colors */
+    --color-muted: #F5F5F5; /* gray-100 */
+    --color-muted-foreground: #666666; /* gray-500 */
+    
+    /* Primary Colors */
+    --color-primary: #1A1A1A; /* gray-900 */
+    --color-primary-foreground: #FFFFFF; /* white */
+    
+    /* Secondary Colors */
+    --color-secondary: #2D2D2D; /* gray-800 */
+    --color-secondary-foreground: #FFFFFF; /* white */
+    
+    /* Accent Colors */
+    --color-accent: #D4AF37; /* gold */
+    --color-accent-foreground: #1A1A1A; /* gray-900 */
+    
+    /* Success Colors */
+    --color-success: #22C55E; /* green-500 */
+    --color-success-foreground: #FFFFFF; /* white */
+    
+    /* Warning Colors */
+    --color-warning: #F59E0B; /* amber-500 */
+    --color-warning-foreground: #FFFFFF; /* white */
+    
+    /* Error/Destructive Colors */
+    --color-error: #EF4444; /* red-500 */
+    --color-error-foreground: #FFFFFF; /* white */
+    --color-destructive: #EF4444; /* red-500 */
+    --color-destructive-foreground: #FFFFFF; /* white */
+    
+    /* Cinema-specific Colors */
+    --color-cinema-dark: #0F0F0F; /* charcoal */
+    --color-cinema-gold: #FFD700; /* cinema-gold */
+    --color-cinema-orange: #FF6B35; /* conversion-orange */
+    
+    /* Radius */
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+  }
+  
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+  
+  .font-cta {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+  }
+  
+  .cinema-shadow {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+  
+  .cinema-shadow-lg {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+  
+  .cinema-glow {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+  }
+  
+  .cinema-grain {
+    background-image: 
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,.15) 1px, transparent 0);
+    background-size: 20px 20px;
+  }
+  
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+  
+  .backdrop-blur-cinema {
+    backdrop-filter: blur(8px) saturate(180%);
+  }
+  
+  .transition-cinema {
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .transition-cinema-slow {
+    transition: all 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .hover-lift {
+    transition: transform 200ms ease-out;
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-4px);
+  }
+  
+  .pulse-gold {
+    animation: pulse-gold 2s infinite;
+  }
+  
+  @keyframes pulse-gold {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7);
+    }
+    50% {
+      box-shadow: 0 0 0 10px rgba(255, 215, 0, 0);
+    }
+  }
+  
+  .shimmer {
+    background: linear-gradient(90deg, #1a1a1a 25%, #2a2a2a 50%, #1a1a1a 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+  
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+  
+  .gradient-cinema {
+    background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%);
+  }
+  
+  .gradient-gold {
+    background: linear-gradient(90deg, #FFD700 0%, #FFA500 100%);
+  }
+  
+  .text-gradient-gold {
+    background: linear-gradient(90deg, #FFD700 0%, #FFA500 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer components {
+.btn-cinema-primary  {
+    @apply bg-accent text-accent-foreground font-cta px-6 py-3 rounded-lg transition-cinema cinema-shadow;
+  }
+.btn-cinema-secondary  {
+    @apply bg-secondary text-secondary-foreground font-cta px-6 py-3 rounded-lg transition-cinema;
+  }
+  
+  .card-cinema {
+    @apply bg-card text-card-foreground rounded-lg cinema-shadow p-6 transition-cinema hover-lift;
+  }
+  
+  .nav-link {
+    @apply text-muted-foreground hover:text-foreground transition-cinema font-medium;
+  }
+  
+  .nav-link-active {
+    @apply text-accent font-semibold;
+  }
+  
+  .hero-overlay {
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.8) 0%, rgba(26, 26, 26, 0.4) 100%);
+  }
+  
+  .seat-available {
+    @apply bg-muted hover:bg-accent hover:text-accent-foreground transition-cinema cursor-pointer;
+  }
+  
+  .seat-selected {
+    @apply bg-accent text-accent-foreground pulse-gold;
+  }
+  
+  .seat-occupied {
+    @apply bg-destructive text-destructive-foreground cursor-not-allowed;
+  }
+.movie-card  {
+    @apply card-cinema overflow-hidden cursor-pointer;
+  }
+  
+  .movie-poster {
+    @apply transition-transform duration-300 group-hover:scale-105;
+  }
+  
+  .progress-cinema {
+    @apply h-2 bg-muted rounded-full overflow-hidden;
+  }
+  
+  .progress-bar {
+    @apply h-full gradient-gold transition-all duration-800 ease-out;
+  }
+  
+  .floating-card {
+    @apply fixed z-50 bg-popover text-popover-foreground rounded-lg cinema-shadow-lg p-4 backdrop-blur-cinema;
+  }
+  
+  .theater-section {
+    @apply fill-muted hover:fill-accent transition-cinema cursor-pointer;
+  }
+  
+  .theater-section-selected {
+    @apply fill-accent cinema-glow;
+  }
+
+  /* Input Field Styling */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="date"],
+  input[type="number"],
+  textarea,
+  select {
+    @apply text-foreground bg-background border-border;
+    color: #1A1A1A !important;
+    background-color: #FFFFFF !important;
+  }
+
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="password"]:focus,
+  input[type="tel"]:focus,
+  input[type="url"]:focus,
+  input[type="date"]:focus,
+  input[type="number"]:focus,
+  textarea:focus,
+  select:focus {
+    @apply text-foreground;
+    color: #1A1A1A !important;
+  }
+
+  input[type="text"]::placeholder,
+  input[type="email"]::placeholder,
+  input[type="password"]::placeholder,
+  input[type="tel"]::placeholder,
+  input[type="url"]::placeholder,
+  textarea::placeholder {
+    @apply text-muted-foreground;
+    color: #666666 !important;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .aspect-cinema {
+    aspect-ratio: 16 / 9;
+  }
+  
+  .aspect-poster {
+    aspect-ratio: 2 / 3;
+  }
+  
+  .grid-auto-fit {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  
+  .grid-auto-fill {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+/* Responsive Design Utilities */
+@media (max-width: 768px) {
+  .hero-overlay {
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.9) 0%, rgba(26, 26, 26, 0.6) 100%);
+  }
+  
+  .card-cinema {
+    @apply p-4;
+  }
+  
+  .btn-cinema-primary,
+  .btn-cinema-secondary {
+    @apply px-4 py-2 text-sm;
+  }
+}
+
+/* Accessibility Improvements */
+@media (prefers-reduced-motion: reduce) {
+  .transition-cinema,
+  .transition-cinema-slow,
+  .hover-lift,
+  .movie-poster,
+  .shimmer {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  :root {
+    --color-border: #000000;
+    --color-accent: #FFD700;
+    --color-muted-foreground: #000000;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #0F0F0F;
+    --color-foreground: #FFFFFF;
+    --color-card: #1A1A1A;
+    --color-popover: #1A1A1A;
+    --color-muted: #2D2D2D;
+  }
+}
